@@ -24,9 +24,9 @@ NUGET
     NETStandard.Library.NETFramework (2.0.0-preview2-25405-01)
 GITHUB
   remote: fsprojects/FSharp.TypeProviders.SDK
-    src/ProvidedTypes.fs (ffd9bee8e48214a791a0699843949f30e64f5111)
-    src/ProvidedTypes.fsi (ffd9bee8e48214a791a0699843949f30e64f5111)
-    tests/ProvidedTypesTesting.fs (ffd9bee8e48214a791a0699843949f30e64f5111)
+    src/ProvidedTypes.fs (da1c09de3cd579082518703dd582acba7d7e83e8)
+    src/ProvidedTypes.fsi (da1c09de3cd579082518703dd582acba7d7e83e8)
+    tests/ProvidedTypesTesting.fs (da1c09de3cd579082518703dd582acba7d7e83e8)
 GROUP Benchmarks
 RESTRICTION: == net8.0
 NUGET
