@@ -418,3 +418,26 @@ type JsonSchemaTests() =
         
         parsed.Type |> should equal JsonSchema.JsonSchemaType.String
         parsed.Format |> should equal (Some "email")
+
+    [<Test>]
+    member _.``validate checks property types when schema has no required list``() =
+        let schema =
+            JsonSchema.parseSchemaFromString """{ "type": "object", "properties": { "age": { "type": "integer" } } }"""
+
+        JsonSchema.validate schema (JsonValue.Parse """{ "age": 30 }""")
+        |> should equal JsonSchema.ValidationResult.Valid
+
+        JsonSchema.validate schema (JsonValue.Parse """{}""")
+        |> should equal JsonSchema.ValidationResult.Valid
+
+        JsonSchema.validate schema (JsonValue.Parse """{ "age": "thirty" }""")
+        |> should equal (JsonSchema.ValidationResult.Invalid "Property 'age': Expected an integer value")
+
+    [<Test>]
+    member _.``validate checks nested object properties without required list``() =
+        let schema =
+            JsonSchema.parseSchemaFromString
+                """{ "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" } } } }"""
+
+        JsonSchema.validate schema (JsonValue.Parse """[ { "name": 1 } ]""")
+        |> should equal (JsonSchema.ValidationResult.Invalid "Item 0: Property 'name': Expected a string value")

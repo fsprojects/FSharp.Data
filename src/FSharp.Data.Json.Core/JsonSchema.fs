@@ -442,37 +442,33 @@ module JsonSchema =
                 match value with
                 | JsonValue.Record properties ->
                     // Validate required properties
-                    match schema.Required with
-                    | Some requiredProps ->
-                        let missingProps =
-                            requiredProps
-                            |> List.filter (fun prop ->
-                                properties |> Array.exists (fun (name, _) -> name = prop) |> not)
+                    let missingProps =
+                        defaultArg schema.Required []
+                        |> List.filter (fun prop -> properties |> Array.exists (fun (name, _) -> name = prop) |> not)
 
-                        if missingProps.Length > 0 then
-                            let missingPropsStr = String.concat ", " missingProps
-                            Invalid $"Missing required properties: {missingPropsStr}"
-                        else
-                            // Validate property values
-                            match schema.Properties with
-                            | Some propSchemas ->
-                                let propResults =
-                                    properties
-                                    |> Array.choose (fun (name, propValue) ->
-                                        match Map.tryFind name propSchemas with
-                                        | Some propSchema ->
-                                            match validate propSchema propValue with
-                                            | Valid -> None
-                                            | Invalid msg -> Some($"Property '{name}': {msg}")
-                                        | None -> None // Allow additional properties
-                                    )
+                    if missingProps.Length > 0 then
+                        let missingPropsStr = String.concat ", " missingProps
+                        Invalid $"Missing required properties: {missingPropsStr}"
+                    else
+                        // Validate property values
+                        match schema.Properties with
+                        | Some propSchemas ->
+                            let propResults =
+                                properties
+                                |> Array.choose (fun (name, propValue) ->
+                                    match Map.tryFind name propSchemas with
+                                    | Some propSchema ->
+                                        match validate propSchema propValue with
+                                        | Valid -> None
+                                        | Invalid msg -> Some($"Property '{name}': {msg}")
+                                    | None -> None // Allow additional properties
+                                )
 
-                                if propResults.Length > 0 then
-                                    Invalid(String.concat ", " propResults)
-                                else
-                                    Valid
-                            | None -> Valid
-                    | None -> Valid
+                            if propResults.Length > 0 then
+                                Invalid(String.concat ", " propResults)
+                            else
+                                Valid
+                        | None -> Valid
                 | _ -> Invalid "Expected an object value"
 
             | Array ->

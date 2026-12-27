@@ -1,5 +1,9 @@
 # Release Notes
 
+## 8.2.2 - Dec 27 2026
+
+- Fix `JsonSchema.validate` (and `ValidateJsonAgainstSchema`) accepting invalid property values when an object schema has no `required` list
+
 ## 8.2.1 - Sep 28 2026
 
 - Perf: `JsonSchema.validate` now caches compiled `Regex` instances per `pattern`, instead of recompiling a new `Regex` for every string value validated against a schema `pattern` constraint. No behavior change.
