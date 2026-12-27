@@ -6,7 +6,31 @@
   },
   "issues": [],
   "fixes": [],
-  "checks": [],
+  "checks": [
+    {
+      "area": "dependencies",
+      "checked_at": "2026-12-27",
+      "result": "Opened PR from repo-assist/eng-system-text-json-advisory-2026-12-27 (System.Text.Json NU1903 broke restore on main).",
+      "follow_up": "build/build.fsproj still warns NU190x for Cryptography and NuGet packages."
+    },
+    {
+      "area": "code",
+      "checked_at": "2026-12-27",
+      "result": "Opened PR from repo-assist/improve-jsonschema-validate-optional-props (validate skipped properties without required).",
+      "follow_up": null
+    }
+  ],
   "completed_actions": [],
-  "priorities": []
+  "priorities": [
+    {
+      "task": 5,
+      "item": "JsonSchema nested $ref",
+      "note": "resolveReferences appears not to recurse into nested $ref; verify with a test before fixing."
+    },
+    {
+      "task": 5,
+      "item": "JsonSchema int64 format",
+      "note": "formatToType maps int64 to int; check whether changing it would break provided types."
+    }
+  ]
 }
