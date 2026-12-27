@@ -57,6 +57,7 @@ group Test
     nuget FsCheck 2.16.6
     nuget GitHubActionsTestLogger 3.0.3
     nuget OpenTelemetry.Api >= 1.15.1
+    nuget System.Text.Json ~> 10.0.16
 
 group Benchmarks
     frameworks: net8.0
@@ -64,3 +65,4 @@ group Benchmarks
 
     nuget FSharp.Core 6.0.1
     nuget BenchmarkDotNet
+    nuget System.Text.Json ~> 10.0.16
