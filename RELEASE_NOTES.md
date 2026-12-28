@@ -1,5 +1,10 @@
 # Release Notes
 
+## 8.2.2 - Dec 28 2026
+
+- Fix: `JsonSchema.validate` now validates declared `properties` even when the schema has no `required` list.
+- Eng: Require `System.Text.Json` 10.0.16+ for test and benchmark dependencies to avoid vulnerable transitive package restore errors.
+
 ## 8.2.1 - Sep 28 2026
 
 - Perf: `JsonSchema.validate` now caches compiled `Regex` instances per `pattern`, instead of recompiling a new `Regex` for every string value validated against a schema `pattern` constraint. No behavior change.

@@ -326,6 +326,45 @@ type JsonSchemaTests() =
         | _ -> failwith "Expected validation failure for missing required property"
 
     [<Test>]
+    member _.``validate validates properties when required is not specified``() =
+        let schema = JsonSchema.parseSchemaFromString """
+        {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string" },
+                "age": { "type": "integer" }
+            }
+        }"""
+
+        let validObj = JsonValue.Parse """{ "name": "John", "age": 30 }"""
+        JsonSchema.validate schema validObj |> should equal JsonSchema.ValidationResult.Valid
+
+        let invalidObj = JsonValue.Parse """{ "name": "John", "age": "thirty" }"""
+
+        match JsonSchema.validate schema invalidObj with
+        | JsonSchema.ValidationResult.Invalid msg ->
+            msg |> should contain "Property 'age': Expected an integer value"
+        | _ -> failwith "Expected validation failure for invalid property value"
+
+    [<Test>]
+    member _.``validate validates properties when required properties are present``() =
+        let schema = JsonSchema.parseSchemaFromString """
+        {
+            "type": "object",
+            "properties": {
+                "name": { "type": "string" }
+            },
+            "required": ["name"]
+        }"""
+
+        let invalidObj = JsonValue.Parse """{ "name": 123 }"""
+
+        match JsonSchema.validate schema invalidObj with
+        | JsonSchema.ValidationResult.Invalid msg ->
+            msg |> should contain "Property 'name': Expected a string value"
+        | _ -> failwith "Expected validation failure for invalid property value"
+
+    [<Test>]
     member _.``validate validates array with item schema``() =
         let schema = JsonSchema.parseSchemaFromString """
         {
